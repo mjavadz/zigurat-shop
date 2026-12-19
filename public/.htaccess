@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+
+  # Dynamic XML sitemap & per-item Open Graph meta tags for WhatsApp/Telegram/Google
+  RewriteRule ^sitemap\.xml$ /api/sitemap.php [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^items/([^/]+)/?$ /api/share.php?slug=$1 [L,QSA]
+
+  RewriteCond %{REQUEST_URI} !^/(api|uploads)(/|$)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
