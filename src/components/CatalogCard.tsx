@@ -12,7 +12,7 @@ export function CatalogCard({ item }: CatalogCardProps) {
   const { entries, addToCart, updateQuantity } = useCart()
   const cartEntry = entries.find((entry) => entry.item.id === item.id)
   const isService = item.kind === 'service'
-  const coverImage = item.images[0] || '/images/hero-villa-lifestyle.jpg'
+  const coverImage = item.images[0] || '/images/hero-villa-lifestyle.webp'
 
   return (
     <article className="group h-full bg-ivory-light border border-forest/12 hover:border-forest/28 rounded-md overflow-hidden flex flex-col transition-all hover:shadow-xl">

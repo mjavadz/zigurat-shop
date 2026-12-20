@@ -224,33 +224,33 @@ export function HomePage({ onOpenConcierge }: HomePageProps) {
               </form>
             </search>
 
-            <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
               <Link
                 to="/shop"
-                className="min-h-11 sm:min-h-12 px-5 sm:px-6 py-2.5 sm:py-3 inline-flex items-center justify-center bg-ivory-light text-forest hover:bg-ivory font-bold text-sm rounded-md transition-colors"
+                className="min-h-11 sm:min-h-12 px-5 inline-flex items-center justify-center bg-ivory-light text-forest hover:bg-ivory font-bold text-sm rounded-md transition-colors whitespace-nowrap shrink-0"
               >
                 {hero.primaryCtaText}
               </Link>
               <Link
                 to="/price-list"
-                className="min-h-11 sm:min-h-12 px-5 sm:px-6 py-2.5 sm:py-3 inline-flex items-center justify-center bg-gold hover:bg-gold-dark text-ivory-light font-bold text-sm rounded-md transition-colors"
+                className="min-h-11 sm:min-h-12 px-5 inline-flex items-center justify-center bg-gold hover:bg-gold-dark text-ivory-light font-bold text-sm rounded-md transition-colors whitespace-nowrap shrink-0"
               >
-                لیست قیمت روز سوپرمارکت
+                لیست قیمت روز
               </Link>
               <Link
                 to="/services"
-                className="min-h-11 sm:min-h-12 px-5 sm:px-6 py-2.5 sm:py-3 inline-flex items-center justify-center border border-ivory/40 text-ivory hover:bg-ivory/10 font-semibold text-sm rounded-md transition-colors"
+                className="min-h-11 sm:min-h-12 px-5 inline-flex items-center justify-center border border-ivory/40 text-ivory hover:bg-ivory/10 font-semibold text-sm rounded-md transition-colors whitespace-nowrap shrink-0"
               >
                 {hero.secondaryCtaText}
               </Link>
-              <button
-                type="button"
-                onClick={onOpenConcierge}
-                className="min-h-10 sm:min-h-12 px-3 sm:px-5 py-2 sm:py-3 inline-flex items-center justify-center text-xs sm:text-sm font-medium text-ivory/90 hover:text-ivory underline underline-offset-4 transition-colors cursor-pointer"
-              >
-                نیاز فوری یا سفارشی دارید؟ تماس بگیرید
-              </button>
             </div>
+            <button
+              type="button"
+              onClick={onOpenConcierge}
+              className="inline-flex items-center text-xs sm:text-sm font-medium text-ivory/90 hover:text-ivory underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              نیاز فوری یا سفارشی دارید؟ تماس بگیرید
+            </button>
 
             <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-xl pt-4 border-t border-ivory/15 text-xs">
               <div className="bg-ivory-light/12 backdrop-blur-sm rounded-md p-2.5 sm:p-3.5 border border-ivory/20 text-center sm:text-right">
@@ -425,13 +425,13 @@ export function HomePage({ onOpenConcierge }: HomePageProps) {
                 نرخ روز کالاهای اساسی، لبنیات، پروتئین و تعرفه خدمات ویلایی با تحویل مستقیم در شهرک زعفرانیه
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 shrink-0">
               <RubberSegment
                 items={[
-                  { value: 'supermarket', label: 'اقلام سوپرمارکتی' },
+                  { value: 'supermarket', label: 'سوپرمارکت' },
                   {
                     value: 'services',
-                    label: `تعرفه خدمات (${toPersianDigits(servicesPreview.length)})`,
+                    label: `خدمات (${toPersianDigits(servicesPreview.length)})`,
                   },
                 ]}
                 value={previewTab}
@@ -447,7 +447,7 @@ export function HomePage({ onOpenConcierge }: HomePageProps) {
               />
               <Link
                 to="/price-list"
-                className="w-full sm:w-auto min-h-11 px-5 py-2.5 inline-flex items-center justify-center bg-gold hover:bg-gold-dark text-ivory-light text-xs sm:text-sm font-bold rounded-md transition-colors shrink-0 whitespace-nowrap"
+                className="w-full sm:w-auto min-h-11 px-5 inline-flex items-center justify-center bg-gold hover:bg-gold-dark text-ivory-light text-xs sm:text-sm font-bold rounded-md transition-colors shrink-0 whitespace-nowrap"
               >
                 لیست کامل قیمت ←
               </Link>

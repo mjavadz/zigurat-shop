@@ -86,22 +86,22 @@ export function PriceListPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 print:hidden">
+        <div className="flex items-center gap-2 print:hidden shrink-0">
           <button
             type="button"
             onClick={() => window.print()}
-            className="min-h-11 px-4 inline-flex items-center gap-2 border border-forest/20 bg-ivory-light text-forest hover:bg-ivory text-xs sm:text-sm font-semibold rounded-sm cursor-pointer"
+            className="flex-1 sm:flex-none min-h-11 px-3.5 sm:px-4 inline-flex items-center justify-center gap-1.5 border border-forest/20 bg-ivory-light text-forest hover:bg-ivory text-xs sm:text-sm font-semibold rounded-md cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Printer className="size-4" aria-hidden="true" />
-            چاپ لیست قیمت امروز
+            <Printer className="size-4 shrink-0" aria-hidden="true" />
+            چاپ لیست قیمت
           </button>
           <button
             type="button"
             onClick={openDrawer}
-            className="min-h-11 px-4 inline-flex items-center gap-2 bg-forest text-ivory-light hover:bg-forest-dark text-xs sm:text-sm font-bold rounded-sm cursor-pointer"
+            className="flex-1 sm:flex-none min-h-11 px-3.5 sm:px-4 inline-flex items-center justify-center gap-1.5 bg-forest text-ivory-light hover:bg-forest-dark text-xs sm:text-sm font-bold rounded-md cursor-pointer whitespace-nowrap shrink-0"
           >
-            <ShoppingBag className="size-4" aria-hidden="true" />
-            تکمیل سبد سفارش
+            <ShoppingBag className="size-4 shrink-0" aria-hidden="true" />
+            تکمیل سفارش
           </button>
         </div>
       </header>
@@ -155,7 +155,7 @@ export function PriceListPage() {
           <button
             type="button"
             onClick={() => setCategoryFilter('all')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-sm border cursor-pointer ${
+            className={`px-3 py-1.5 text-xs font-medium rounded-md border cursor-pointer whitespace-nowrap shrink-0 ${
               categoryFilter === 'all'
                 ? 'bg-gold text-ivory-light border-gold'
                 : 'bg-ivory text-charcoal-muted border-forest/12 hover:text-forest'
@@ -168,7 +168,7 @@ export function PriceListPage() {
               key={cat}
               type="button"
               onClick={() => setCategoryFilter(cat)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-sm border cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-md border cursor-pointer whitespace-nowrap shrink-0 ${
                 categoryFilter === cat
                   ? 'bg-gold text-ivory-light border-gold'
                   : 'bg-ivory text-charcoal-muted border-forest/12 hover:text-forest'

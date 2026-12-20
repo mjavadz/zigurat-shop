@@ -100,6 +100,10 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
       }
 
       if (serverConnected) {
+        // Prevent the first custom product from replacing the 46 demo preview items on an empty DB
+        if (usingDemoFallback) {
+          await seedCatalogApi(siteId, INITIAL_CATALOG_ITEMS)
+        }
         const res = await createCatalogItemApi(siteId, payload)
         if (res.ok && res.item) {
           await refresh()
@@ -121,7 +125,7 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
       setUsingDemoFallback(false)
       return { ok: true, item: newItem }
     },
-    [items, refresh, serverConnected, siteId],
+    [items, refresh, serverConnected, siteId, usingDemoFallback],
   )
 
   const updateItem = useCallback(
@@ -148,7 +152,7 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
         ? { ok: true, item: updated }
         : { ok: false, error: 'آیتم مورد نظر یافت نشد.' }
     },
-    [items, refresh, serverConnected, siteId],
+    [items, refresh, serverConnected, siteId, usingDemoFallback],
   )
 
   const removeItem = useCallback(
@@ -167,7 +171,7 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
       writeLocalCatalog(next)
       return { ok: true }
     },
-    [items, refresh, serverConnected, siteId],
+    [items, refresh, serverConnected, siteId, usingDemoFallback],
   )
 
   const seedInitialCatalog = useCallback(async () => {

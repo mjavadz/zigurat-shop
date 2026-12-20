@@ -237,7 +237,7 @@ export function CatalogPage({
             <button
               type="button"
               onClick={() => handleCategoryChange('all')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 categoryFilter === 'all'
                   ? 'bg-gold text-ivory-light border-gold'
                   : 'bg-ivory text-charcoal-muted border-forest/12 hover:text-forest'
@@ -250,7 +250,7 @@ export function CatalogPage({
                 key={cat}
                 type="button"
                 onClick={() => handleCategoryChange(cat)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   categoryFilter === cat
                     ? 'bg-gold text-ivory-light border-gold'
                     : 'bg-ivory text-charcoal-muted border-forest/12 hover:text-forest'

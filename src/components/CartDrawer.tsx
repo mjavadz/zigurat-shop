@@ -287,7 +287,7 @@ export function CartDrawer() {
                     className="p-3 bg-ivory border border-forest/12 rounded-sm flex gap-3 items-start"
                   >
                     <img
-                      src={item.images[0] || '/images/hero-villa-lifestyle.jpg'}
+                      src={item.images[0] || '/images/hero-villa-lifestyle.webp'}
                       alt={item.title}
                       width={72}
                       height={54}

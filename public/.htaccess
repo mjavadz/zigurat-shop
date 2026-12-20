@@ -1,7 +1,19 @@
+# ZIGURAT SHOP — Apache/LiteSpeed hardening, caching & SPA routing
+Options -Indexes
+DirectoryIndex index.html index.php
+AddDefaultCharset UTF-8
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
   RewriteRule ^index\.html$ - [L]
+
+  # Block dangerous / probing HTTP methods
+  RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK)$ [NC]
+  RewriteRule .* - [F,L]
+
+  # Block sensitive extensions (covers routed paths too)
+  RewriteRule \.(sql|sqlite|bak|log|zip|tar\.gz|yml|yaml|ini|conf|config|sh|py|md|env)$ - [F,NC,L]
 
   # Dynamic XML sitemap & per-item Open Graph meta tags for WhatsApp/Telegram/Google
   RewriteRule ^sitemap\.xml$ /api/sitemap.php [L]
@@ -14,3 +26,63 @@
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
 </IfModule>
+
+# ---- Security headers ----
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+
+  # Hashed static assets: cache for a year
+  <FilesMatch "\.(?:woff2?|webp|avif|png|jpe?g|svg|ico|css|js|mjs)$">
+    Header always set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Entry HTML must never be cached
+  <FilesMatch "\.html$">
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+  </FilesMatch>
+</IfModule>
+
+# ---- Compression ----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/json application/javascript application/x-javascript image/svg+xml font/woff2
+</IfModule>
+
+# ---- Sensitive files & dotfiles ----
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+<FilesMatch "\.(sql|sqlite|bak|log|zip|tar|gz|env|ini|sh|py|md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Protect API internals even if rewrite rules are skipped
+<FilesMatch "^(config|config\.example|bootstrap)\.php$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

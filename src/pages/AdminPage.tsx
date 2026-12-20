@@ -4,6 +4,7 @@ import {
   LogOut,
   PackagePlus,
   Pencil,
+  Search,
   Sparkles,
   Trash2,
 } from 'lucide-react'
@@ -49,6 +50,7 @@ export function AdminPage() {
   )
   const [seeding, setSeeding] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
+  const [adminQuery, setAdminQuery] = useState('')
 
   useEffect(() => {
     void fetchAuthStatus().then(setAuthStatus)
@@ -71,13 +73,26 @@ export function AdminPage() {
     const res = await seedInitialCatalog()
     setSeeding(false)
     if (res.ok) {
+      const count = res.inserted ?? 0
       setNotice(
-        `${toPersianDigits(res.inserted ?? 8)} کالا و سرویس اولیه با موفقیت در دیتابیس ثبت شد.`,
+        count > 0
+          ? `${toPersianDigits(count)} کالا و سرویس پیشفرض به دیتابیس اضافه شد.`
+          : 'همه اقلام پیشفرض از قبل در دیتابیس ثبت شده‌اند.',
       )
     } else {
-      setNotice(res.error || 'ثبت اقلام نمونه ناموفق بود.')
+      setNotice(res.error || 'ثبت اقلام پیشفرض ناموفق بود.')
     }
   }
+
+  const normalizedAdminQuery = adminQuery.trim().toLowerCase()
+  const filteredAdminItems = normalizedAdminQuery
+    ? items.filter(
+        (item) =>
+          item.title.toLowerCase().includes(normalizedAdminQuery) ||
+          item.sku.toLowerCase().includes(normalizedAdminQuery) ||
+          CATEGORY_LABELS[item.category].toLowerCase().includes(normalizedAdminQuery),
+      )
+    : items
 
   if (authStatus === null) {
     return (
@@ -119,29 +134,25 @@ export function AdminPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           {serverConnected && (
             <button
               type="button"
               disabled={seeding}
               onClick={() => void handleSeed()}
-              className="min-h-10 px-4 inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-ivory-light text-xs font-bold rounded-sm cursor-pointer disabled:opacity-60"
+              className="min-h-10 px-3.5 sm:px-4 inline-flex items-center gap-1.5 bg-gold hover:bg-gold-dark text-ivory-light text-xs font-bold rounded-md cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
             >
-              <Sparkles className="size-4" aria-hidden="true" />
-              {seeding
-                ? 'در حال ثبت...'
-                : usingDemoFallback
-                  ? 'ثبت اقلام سوپرمارکت و خدمات اولیه در دیتابیس'
-                  : 'افزودن اقلام اولیه جاافتاده (بدون حذف کالاهای فعلی)'}
+              <Sparkles className="size-4 shrink-0" aria-hidden="true" />
+              {seeding ? 'در حال ثبت...' : 'افزودن اقلام پیشفرض'}
             </button>
           )}
           {!isLocalNoBackend && (
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="min-h-10 px-4 inline-flex items-center gap-2 border border-forest/20 text-forest text-xs font-semibold rounded-sm hover:bg-ivory cursor-pointer"
+              className="min-h-10 px-3.5 sm:px-4 inline-flex items-center gap-1.5 border border-forest/20 text-forest text-xs font-semibold rounded-md hover:bg-ivory cursor-pointer whitespace-nowrap shrink-0"
             >
-              <LogOut className="size-4" aria-hidden="true" />
+              <LogOut className="size-4 shrink-0" aria-hidden="true" />
               خروج
             </button>
           )}
@@ -151,10 +162,10 @@ export function AdminPage() {
       {usingDemoFallback && serverConnected && (
         <div
           role="alert"
-          className="p-3.5 bg-gold/10 border border-gold/40 rounded-sm text-xs sm:text-sm text-forest font-medium"
+          className="p-3.5 bg-gold/10 border border-gold/40 rounded-md text-xs sm:text-sm text-forest font-medium"
         >
-          دیتابیس MySQL شما فعلاً خالی است و اقلام فعلی صرفاً پیش‌نمایش اولیه هستند. قبل از افزودن کالای جدید، حتماً روی دکمه{' '}
-          <strong>«ثبت اقلام سوپرمارکت و خدمات اولیه در دیتابیس»</strong> کلیک کنید تا هر ۴۶ کالا و سرویس در دیتابیس ذخیره شوند.
+          دیتابیس MySQL فعلاً خالی است و این اقلام صرفاً پیش‌نمایش هستند. با زدن دکمه{' '}
+          <strong>«افزودن اقلام پیشفرض»</strong> یا ثبت اولین کالای جدید، هر ۴۶ مورد به‌صورت خودکار در دیتابیس ذخیره می‌شوند.
         </div>
       )}
 
@@ -168,7 +179,7 @@ export function AdminPage() {
       )}
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-forest/15 pb-3">
+      <div className="flex items-center gap-2 border-b border-forest/15 pb-3 overflow-x-auto">
         {(
           [
             ['catalog', 'کالاها و خدمات'],
@@ -180,7 +191,7 @@ export function AdminPage() {
             key={tabKey}
             type="button"
             onClick={() => setActiveTab(tabKey)}
-            className={`min-h-11 px-5 text-sm font-bold rounded-sm transition-colors cursor-pointer ${
+            className={`min-h-10 sm:min-h-11 px-4 sm:px-5 text-xs sm:text-sm font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === tabKey
                 ? 'bg-forest text-ivory-light'
                 : 'bg-ivory-light text-forest border border-forest/15 hover:bg-ivory'
@@ -213,33 +224,53 @@ export function AdminPage() {
               }}
             />
           ) : (
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-charcoal-muted">
-                {toPersianDigits(items.length)} کالا و سرویس در کاتالوگ
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setEditingItem(undefined)
-                  setEditorOpen(true)
-                }}
-                className="min-h-11 px-5 inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-ivory-light text-sm font-bold rounded-sm cursor-pointer"
-              >
-                <PackagePlus className="size-4" aria-hidden="true" />
-                افزودن کالا یا سرویس جدید
-              </button>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="relative flex-1 sm:max-w-sm">
+                <label htmlFor="admin-search" className="visually-hidden">
+                  جستجو در کاتالوگ
+                </label>
+                <Search
+                  className="size-4 text-charcoal-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  id="admin-search"
+                  type="search"
+                  value={adminQuery}
+                  onChange={(e) => setAdminQuery(e.target.value)}
+                  placeholder="جستجوی نام، کد یا دسته..."
+                  className="w-full min-h-11 pr-9 pl-3 bg-ivory-light border border-forest/15 rounded-md text-sm"
+                />
+              </div>
+
+              <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                <span className="text-xs sm:text-sm text-charcoal-muted whitespace-nowrap">
+                  {toPersianDigits(filteredAdminItems.length)} مورد
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingItem(undefined)
+                    setEditorOpen(true)
+                  }}
+                  className="min-h-11 px-4 sm:px-5 inline-flex items-center gap-1.5 bg-forest hover:bg-forest-dark text-ivory-light text-xs sm:text-sm font-bold rounded-md cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <PackagePlus className="size-4 shrink-0" aria-hidden="true" />
+                  افزودن کالا یا سرویس
+                </button>
+              </div>
             </div>
           )}
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((item) => (
+            {filteredAdminItems.map((item) => (
               <article
                 key={item.id}
                 className="p-4 bg-ivory-light border border-forest/12 rounded-sm flex flex-col justify-between gap-4"
               >
                 <div className="flex gap-3">
                   <img
-                    src={item.images[0] || '/images/hero-villa-lifestyle.jpg'}
+                    src={item.images[0] || '/images/hero-villa-lifestyle.webp'}
                     alt={item.title}
                     width={80}
                     height={64}
@@ -271,17 +302,17 @@ export function AdminPage() {
                       setEditingItem(item)
                       setEditorOpen(true)
                     }}
-                    className="min-h-10 px-3 inline-flex items-center gap-1.5 text-xs font-semibold border border-forest/20 text-forest rounded-sm hover:bg-ivory cursor-pointer"
+                    className="min-h-9 px-3 inline-flex items-center gap-1.5 text-xs font-semibold border border-forest/20 text-forest rounded-md hover:bg-ivory cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    <Pencil className="size-3.5" aria-hidden="true" />
+                    <Pencil className="size-3.5 shrink-0" aria-hidden="true" />
                     ویرایش
                   </button>
                   <button
                     type="button"
                     onClick={() => setDeletingItem(item)}
-                    className="min-h-10 px-3 inline-flex items-center gap-1.5 text-xs font-semibold border border-[#7D2E2E]/30 text-[#7D2E2E] rounded-sm hover:bg-[#FCE8E6] cursor-pointer"
+                    className="min-h-9 px-3 inline-flex items-center gap-1.5 text-xs font-semibold border border-[#7D2E2E]/30 text-[#7D2E2E] rounded-md hover:bg-[#FCE8E6] cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    <Trash2 className="size-3.5" aria-hidden="true" />
+                    <Trash2 className="size-3.5 shrink-0" aria-hidden="true" />
                     حذف
                   </button>
                 </div>

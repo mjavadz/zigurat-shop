@@ -18,7 +18,7 @@ export const activeSiteConfig: SiteConfig = {
       'تامین مستقیم اقلام سوپرمارکتی، ملزومات اقامت و خدمات نگهداری ویلای شما در کمتر از ۹۰ دقیقه.',
     primaryCtaText: 'خرید اقلام و محصولات',
     secondaryCtaText: 'رزرو خدمات ویلا',
-    imageUrl: '/images/hero-villa-lifestyle.jpg',
+    imageUrl: '/images/hero-villa-lifestyle.webp',
   },
   whyUs: {
     kicker: 'تجربه بی‌دغدغه حضور در باغ‌ویلا',

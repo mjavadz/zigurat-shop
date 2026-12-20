@@ -17,7 +17,7 @@ function siteMetaHtmlPlugin(): Plugin {
     ? `${brand.nameFa} | ${brand.taglineFa} — ${brand.nameEn}`
     : `${brand.nameFa} | ${brand.taglineFa}`
   const description = brand.shortDescriptionFa || brand.taglineFa
-  const image = hero.imageUrl || '/images/hero-villa-lifestyle.jpg'
+  const image = hero.imageUrl || '/images/hero-villa-lifestyle.webp'
 
   return {
     name: 'site-meta-html',
@@ -46,4 +46,17 @@ function siteMetaHtmlPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), siteMetaHtmlPlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return
+          if (id.includes('react-router')) return 'vendor-router'
+          if (id.includes('framer-motion') || id.includes('/motion')) return 'vendor-motion'
+          if (id.includes('lucide-react')) return 'vendor-icons'
+          if (id.includes('/react/') || id.includes('/react-dom/')) return 'vendor-react'
+        },
+      },
+    },
+  },
 })

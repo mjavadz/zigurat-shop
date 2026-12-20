@@ -762,7 +762,7 @@ async function handleItemPageMeta(request: Request, env: Env, url: URL): Promise
     ? images[0].startsWith('http')
       ? images[0]
       : `${url.origin}${images[0]}`
-    : `${url.origin}/images/hero-villa-lifestyle.jpg`
+    : `${url.origin}/images/hero-villa-lifestyle.webp`
 
   return new HTMLRewriter()
     .on('title', {

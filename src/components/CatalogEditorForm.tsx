@@ -45,7 +45,7 @@ export function CatalogEditorForm({
   const [featured, setFeatured] = useState(initialItem?.featured ?? true)
   const [inStock, setInStock] = useState(initialItem?.inStock ?? true)
   const [images, setImages] = useState<string[]>(
-    initialItem?.images?.length ? initialItem.images : ['/images/product-bbq-firewood.jpg'],
+    initialItem?.images?.length ? initialItem.images : ['/images/product-bbq-firewood.webp'],
   )
   const [imageUrlInput, setImageUrlInput] = useState('')
   const [description, setDescription] = useState(initialItem?.description || '')
@@ -124,7 +124,7 @@ export function CatalogEditorForm({
       featured,
       inStock,
       isDemo: false,
-      images: images.length > 0 ? images : ['/images/hero-villa-lifestyle.jpg'],
+      images: images.length > 0 ? images : ['/images/hero-villa-lifestyle.webp'],
       description: description.trim(),
       includes,
       zoneNote: zoneNote.trim(),

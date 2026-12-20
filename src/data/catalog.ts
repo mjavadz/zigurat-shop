@@ -16,7 +16,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: true,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'برنج ایرانی درجه یک کشت شمال با عطر و ری بالا، مناسب برای پخت مجلسی و مصرف خانواده در اقامت‌های طولانی و دورهمی‌های باغ‌ویلا.',
     includes: [
@@ -42,7 +42,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'بسته‌بندی یک‌کیلوگرمی برنج طارم اعلای شمال، ایده‌آل برای مصرف دو تا سه وعده آخر هفته در باغ‌ویلا.',
     includes: ['۱ کیلوگرم برنج ایرانی طارم درجه یک'],
@@ -64,7 +64,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'روغن مایع گیاهی مخصوص سرخ‌کردن و پخت‌وپز روزانه از برندهای معتبر ایرانی، بدون بوی نامطبوع و مقاوم در برابر حرارت.',
     includes: ['۱ بطری روغن مایع خوراکی استاندارد'],
@@ -86,7 +86,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'روغن مایع خانواده ۱.۸ لیتری مناسب تدارک غذا و مهمانی‌های آخر هفته در باغ‌ویلا.',
     includes: ['۱ بطری ۱.۸ لیتری روغن مایع خوراکی'],
@@ -108,7 +108,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'چای سیاه ممتاز گیلان مناسب دم‌کردن روی سماور یا چای ذغالی باغ‌ویلا، با عطر طبیعی و گس دلپذیر.',
     includes: ['۴۵۰ گرم چای سیاه ممتاز ایرانی'],
@@ -130,7 +130,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'چای خارجی ممتاز با دم‌کشیدن سریع و رنگ شفاف و درخشان، مناسب عصرانه و پذیرایی مهمان در ایوان ویلا.',
     includes: ['۵۰۰ گرم چای سیاه ممتاز سیلان'],
@@ -152,7 +152,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'شکر سفید بسته‌بندی بهداشتی مناسب چای، شربت‌های خنک کنار استخر و آشپزی روزمره.',
     includes: ['۱ کیلوگرم شکر سفید بسته‌بندی استاندارد'],
@@ -174,7 +174,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'رب گوجه‌فرنگی تهیه‌شده از گوجه‌های تازه با رنگ و طعم طبیعی و بسته‌بندی استاندارد ۸۰۰ گرمی.',
     includes: ['۱ قوطی ۸۰۰ گرمی رب گوجه‌فرنگی'],
@@ -196,7 +196,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'کنسرو تن ماهی ممتاز ۱۸۰ گرمی با درب آسان‌بازشو، گزینه سریع و کامل برای وعده‌های سبک در باغ‌ویلا.',
     includes: ['۱ قوطی تن ماهی ۱۸۰ گرمی'],
@@ -218,7 +218,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'ماکارونی اسپاگتی ۷۰۰ گرمی تهیه‌شده از آرد سمولینا با کیفیت پخت عالی.',
     includes: ['۱ بسته ۷۰۰ گرمی ماکارونی اسپاگتی'],
@@ -240,7 +240,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'مجموعه سه قلم حبوبات اصلی آشپزی ایرانی (لپه آذرشهر، عدس سبز درشت و لوبیا چیتی اعلا) برای تامین کامل آشپزخانه ویلا.',
     includes: [
@@ -268,7 +268,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: true,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'شیر تازه پاستوریزه با زنجیره سرد محافظت‌شده، مناسب صبحانه، قهوه و دسر در باغ‌ویلا.',
     includes: ['۱ بطری شیر تازه پاستوریزه'],
@@ -290,7 +290,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'ماست دبه‌ای پرچرب ۲.۵ کیلویی، مناسب کنار غذاهای کبابی، تهیه دوغ محلی یا بورانی در جمع‌های خانوادگی.',
     includes: ['۱ دبه ۲.۵ کیلوگرمی ماست تازه'],
@@ -312,7 +312,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'پنیر سفید ایرانی ۴۰۰ گرمی، انتخاب همیشگی صبحانه باغ‌ویلا در کنار نان گرم، گردو و سبزی.',
     includes: ['۱ بسته ۴۰۰ گرمی پنیر سفید'],
@@ -334,7 +334,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'کره حیوانی پاستوریزه ۱۰۰ گرمی با عطر طبیعی مناسب صبحانه با عسل و مربا یا ته‌دیگ برنج زعفرانی.',
     includes: ['۱ بسته ۱۰۰ گرمی کره حیوانی'],
@@ -356,7 +356,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'شانه ۳۰ عددی تخم‌مرغ تازه با زرده طلایی، کنترل‌شده و بسته‌بندی ایمن برای تحویل سالم تا آشپزخانه ویلا.',
     includes: ['۳۰ عدد تخم‌مرغ تازه گرید A'],
@@ -380,7 +380,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-bbq-firewood.jpg'],
+    images: ['/images/product-bbq-firewood.webp'],
     description:
       'مرغ تازه کشتار روز بدون آنتی‌بیوتیک با زنجیره سرد استاندارد، آماده مصرف خانگی یا خردکردن برای جوجه کباب.',
     includes: ['۱ کیلوگرم مرغ تازه کشتار روز (تسویه دقیق بر اساس وزن باسکول)'],
@@ -402,7 +402,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-bbq-firewood.jpg'],
+    images: ['/images/product-bbq-firewood.webp'],
     description:
       'فیله مرغ خالص و تازه کشتار روز، تمیز و بدون استخوان برای آماده‌سازی سریع جوجه کباب و استیک مرغ.',
     includes: ['۱ کیلوگرم فیله مرغ تازه بسته‌بندی‌شده'],
@@ -424,7 +424,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-bbq-firewood.jpg'],
+    images: ['/images/product-bbq-firewood.webp'],
     description:
       'گوشت بره جوان کشتار روز تهیه شده از قصابی منتخب کرج، با قابلیت چرخ‌کردن مخصوص کوبیده یا خردشدن برای چنجه.',
     includes: ['۱ کیلوگرم گوشت گوسفندی تازه درجه یک'],
@@ -446,7 +446,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-bbq-firewood.jpg'],
+    images: ['/images/product-bbq-firewood.webp'],
     description:
       'راسته گوساله نرم و پاک‌شده با برش استاندارد کبابی یا خورشتی، ارسال‌شده در باکس یخچالی به باغ‌ویلا.',
     includes: ['۱ کیلوگرم راسته گوساله تازه'],
@@ -470,7 +470,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-beverages-home.jpg'],
+    images: ['/images/supermarket-beverages-home.webp'],
     description:
       'نوشابه گازدار خانواده ۱.۵ لیتری از برندهای معتبر ایرانی (کولا / پرتقالی / لیمویی) با ارسال خنک.',
     includes: ['۱ بطری ۱.۵ لیتری نوشابه خانواده'],
@@ -492,7 +492,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-beverages-home.jpg'],
+    images: ['/images/supermarket-beverages-home.webp'],
     description:
       'دوغ خانواده ۱.۵ لیتری گوارا (ساده یا گازدار) با طعم نعنا و کاکوتی، تکمیل‌کننده سفره باغ‌ویلا.',
     includes: ['۱ بطری ۱.۵ لیتری دوغ خانواده'],
@@ -514,7 +514,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: true,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-beverages-home.jpg'],
+    images: ['/images/supermarket-beverages-home.webp'],
     description:
       'باکس ۶ عددی آب معدنی بزرگ ۱.۵ لیتری برای رفع کامل نیاز آب آشامیدنی اقامت آخر هفته بدون نیاز به حمل بار سنگین.',
     includes: ['۶ بطری آب معدنی ۱.۵ لیتری پلمب'],
@@ -536,7 +536,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-outdoor-leisure.jpg'],
+    images: ['/images/product-outdoor-leisure.webp'],
     description:
       'مجموعه تنقلات پرطرفدار برای شب‌نشینی کنار شومینه یا آتشدان حیاط، بسته‌بندی تازه و آماده پذیرایی.',
     includes: [
@@ -564,7 +564,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-beverages-home.jpg'],
+    images: ['/images/supermarket-beverages-home.webp'],
     description:
       'جفت جعبه دستمال کاغذی ۲۰۰ برگ دولایه نرم و بدون پرز، مناسب اتاق‌ها، سالن و میز پذیرایی ویلا.',
     includes: ['۲ جعبه دستمال کاغذی ۲۰۰ برگ'],
@@ -586,7 +586,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-beverages-home.jpg'],
+    images: ['/images/supermarket-beverages-home.webp'],
     description:
       'مایع ظرفشویی ۱ لیتری غلیظ مخصوص شست‌وشوی سریع ظروف و سیخ‌های باربیکیو بدون آسیب به پوست دست.',
     includes: ['۱ بطری ۱ لیتری مایع ظرفشویی غلیظ'],
@@ -608,7 +608,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-beverages-home.jpg'],
+    images: ['/images/supermarket-beverages-home.webp'],
     description:
       'پودر لباسشویی ماشینی ۵۰۰ گرمی مناسب شست‌وشوی حوله‌های استخر، ملحفه‌ها و لباس‌های اقامت آخر هفته.',
     includes: ['۱ بسته ۵۰۰ گرمی پودر لباسشویی ماشینی'],
@@ -630,7 +630,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-beverages-home.jpg'],
+    images: ['/images/supermarket-beverages-home.webp'],
     description:
       'مایع دستشویی کرمی با گلیسیرین و رایحه دلپذیر در بطری ۱ لیتری اقتصادی.',
     includes: ['۱ بطری ۱ لیتری مایع دستشویی کرمی'],
@@ -654,7 +654,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: true,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-bbq-firewood.jpg'],
+    images: ['/images/product-bbq-firewood.webp'],
     description:
       'تمام آن‌چه برای روشن‌کردن آتش‌دان حیاط یا آماده‌سازی منقل باربیکیو در شب‌های خنک زعفرانیه نیاز دارید، در یک بسته تمیز و آماده تحویل در محل ویلا.',
     includes: [
@@ -681,7 +681,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: true,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-breakfast-basket.jpg'],
+    images: ['/images/product-breakfast-basket.webp'],
     description:
       'صبحانه تازه و اصیل در ایوان باغ‌ویلا بدون نیاز به خروج از شهرک. تمامی اقلام همان روز از نانوایی و تامین‌کنندگان منتخب کرج تهیه و با بسته‌بندی بهداشتی ارسال می‌شود.',
     includes: [
@@ -708,7 +708,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/service-pool-garden.jpg'],
+    images: ['/images/service-pool-garden.webp'],
     description:
       'مجموعه استاندارد مواد شیمیایی ایمن و بی‌بو برای حفظ شفافیت و بهداشت آب استخرهای روباز و سرپوشیده باغ‌ویلاهای زعفرانیه در طول هفته.',
     includes: [
@@ -735,7 +735,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-outdoor-leisure.jpg'],
+    images: ['/images/product-outdoor-leisure.webp'],
     description:
       'پکیج ویژه شب‌نشینی در آلاچیق و کنار استخر باغ‌ویلا؛ ترکیبی از نورپردازی گرم، آرامش دورهمی بدون مزاحمت حشرات باغی و لوازم سرگرمی آماده.',
     includes: [
@@ -764,7 +764,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: true,
     inStock: true,
     isDemo: true,
-    images: ['/images/service-pool-garden.jpg'],
+    images: ['/images/service-pool-garden.webp'],
     description:
       'پیش از رسیدن شما یا مهمانانتان به باغ‌ویلا، تکنسین مجرب زیگورات شاپ در محل حاضر شده و کف و دیواره‌های استخر را جارو، فیلتر شنی را بک‌واش و دمای آب و کلر را در سطح استاندارد تنظیم می‌کند.',
     includes: [
@@ -791,7 +791,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: true,
     inStock: true,
     isDemo: true,
-    images: ['/images/service-housekeeping.jpg'],
+    images: ['/images/service-housekeeping.webp'],
     description:
       'باغ‌ویلاهای آخر هفته‌ای معمولاً طی هفته دچار گردوغبار می‌شوند. تیم آموزش‌دیده زیگورات شاپ پیش از رسیدن شما سالن، اتاق‌ها، آشپزخانه، شیشه‌ها و مبلمان حیاط را کاملاً تمیز و خوشبو تحویل می‌دهد.',
     includes: [
@@ -818,7 +818,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: true,
     inStock: true,
     isDemo: true,
-    images: ['/images/hero-villa-lifestyle.jpg'],
+    images: ['/images/hero-villa-lifestyle.webp'],
     description:
       'مراقبت منظم از درختان مثمر، شمشادها، چمن محوطه و بررسی سیستم آبیاری قطره‌ای باغ‌ویلا توسط باغبان‌های آشنا به اقلیم و خاک شهرک زعفرانیه.',
     includes: [
@@ -845,7 +845,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: true,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-bbq-firewood.jpg'],
+    images: ['/images/product-bbq-firewood.webp'],
     description:
       'در دورهمی‌ها و مهمانی‌های خانوادگی خود میزبان باشید و پخت کباب و مدیریت منقل را به آشپز حرفه‌ای زیگورات شاپ بسپارید. امکان تامین گوشت و اقلام اولیه با فاکتور مجزا نیز وجود دارد.',
     includes: [
@@ -872,7 +872,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/service-housekeeping.jpg'],
+    images: ['/images/service-housekeeping.webp'],
     description:
       'اعزام یک نیروی نظافت مجرب و مجهز برای مرتب‌سازی و نظافت ۴ ساعته بخش‌های اصلی باغ‌ویلا، شست‌وشوی ظروف و جمع‌آوری پس از دورهمی.',
     includes: [
@@ -898,7 +898,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/hero-villa-lifestyle.jpg'],
+    images: ['/images/hero-villa-lifestyle.webp'],
     description:
       'به دلیل فشار شبکه و ناترازی‌های برق و آب، پمپ‌ها، موتورخانه استخر و تابلو برق ویلاها گاهی نیاز به سرویس فوری دارند. تکنسین فنی زیگورات شاپ در سریع‌ترین زمان مشکل را بررسی و برطرف می‌کند.',
     includes: [
@@ -926,7 +926,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-breakfast-basket.jpg'],
+    images: ['/images/product-breakfast-basket.webp'],
     description:
       'چای‌ساز روی‌هم با توان ۲۰۰۰ وات، ایده‌آل برای آماده‌سازی سریع چای و دمنوش صبحگاهی یا دورهمی‌های خانوادگی در باغ‌ویلا.',
     includes: [
@@ -952,7 +952,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-beverages-home.jpg'],
+    images: ['/images/supermarket-beverages-home.webp'],
     description:
       'اسپرسوساز نیمه‌صنعتی خانگی مناسب تراس و آشپزخانه ویلا برای تهیه اسپرسو، کاپوچینو و لاته با کرمای غلیظ.',
     includes: [
@@ -978,7 +978,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-pantry-dairy.jpg'],
+    images: ['/images/supermarket-pantry-dairy.webp'],
     description:
       'ساندویچ‌ساز چندکاره با روکش نچسب و دستگیره عایق حرارت، مناسب آماده‌سازی اسنک، پنینی و گریل سریع برای مهمانی‌ها.',
     includes: [
@@ -1004,7 +1004,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-outdoor-leisure.jpg'],
+    images: ['/images/product-outdoor-leisure.webp'],
     description:
       'پنکه ایستاده با گردش افقی گسترده و مصرف برق پایین، گزینه‌ای کاربردی برای تهویه سالن، آلاچیق و تراس باغ‌ویلا در روزهای گرم.',
     includes: [
@@ -1032,7 +1032,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/supermarket-beverages-home.jpg'],
+    images: ['/images/supermarket-beverages-home.webp'],
     description:
       'دانه قهوه تازه‌رست با رایحه شکلات تلخ و فندق، مناسب دستگاه اسپرسو، موکاپات و فرنچ‌پرس برای صبح‌های دلپذیر باغ‌ویلا.',
     includes: [
@@ -1057,7 +1057,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-breakfast-basket.jpg'],
+    images: ['/images/product-breakfast-basket.webp'],
     description:
       'پکیج کامل نوشیدنی گرم مخصوص عصرهای خنک و دورهمی‌های شبانه در آلاچیق و کنار استخر باغ‌ویلا.',
     includes: [
@@ -1083,7 +1083,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-breakfast-basket.jpg'],
+    images: ['/images/product-breakfast-basket.webp'],
     description:
       'سینی آماده سرو تهیه‌شده از مواد اولیه تازه روز برای شروع بی‌دغدغه مهمانی‌ها، تولدها و دورهمی‌های آخر هفته در ویلا.',
     includes: [
@@ -1109,7 +1109,7 @@ export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
     featured: false,
     inStock: true,
     isDemo: true,
-    images: ['/images/product-bbq-firewood.jpg'],
+    images: ['/images/product-bbq-firewood.webp'],
     description:
       'کباب‌های تازه‌مرینیت‌شده با زعفران و ادویه‌های اصیل ایرانی، آماده قرار گرفتن مستقیم روی ذغال باربیکیو باغ‌ویلا.',
     includes: [

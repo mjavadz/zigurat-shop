@@ -57,7 +57,7 @@ export function ItemDetailPage() {
   }
 
   const images =
-    item.images.length > 0 ? item.images : ['/images/hero-villa-lifestyle.jpg']
+    item.images.length > 0 ? item.images : ['/images/hero-villa-lifestyle.webp']
   const mainImage = images[selectedImageIdx] || images[0]
   const isService = item.kind === 'service'
 
@@ -229,17 +229,17 @@ export function ItemDetailPage() {
                 type="button"
                 disabled={!item.inStock}
                 onClick={() => addToCart(item, qty, true)}
-                className="w-full sm:flex-1 min-h-12 px-6 inline-flex items-center justify-center gap-2 bg-forest text-ivory-light hover:bg-forest-dark disabled:opacity-50 font-bold text-sm rounded-md transition-colors cursor-pointer"
+                className="w-full sm:flex-1 min-h-12 px-6 inline-flex items-center justify-center gap-2 bg-forest text-ivory-light hover:bg-forest-dark disabled:opacity-50 font-bold text-sm rounded-md transition-colors cursor-pointer whitespace-nowrap"
               >
                 {isService ? (
                   <>
-                    <Wrench className="size-4" aria-hidden="true" />
-                    ثبت در سبد رزرو و انتخاب زمان
+                    <Wrench className="size-4 shrink-0" aria-hidden="true" />
+                    ثبت در سبد رزرو
                   </>
                 ) : (
                   <>
-                    <ShoppingBag className="size-4" aria-hidden="true" />
-                    افزودن به سبد خرید و تکمیل سفارش
+                    <ShoppingBag className="size-4 shrink-0" aria-hidden="true" />
+                    افزودن به سبد خرید
                   </>
                 )}
               </button>

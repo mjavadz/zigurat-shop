@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+date_default_timezone_set('Asia/Tehran');
+
 if (basename($_SERVER['PHP_SELF'] ?? '') === 'bootstrap.php') {
     http_response_code(403);
     exit('Forbidden');
@@ -9,9 +11,26 @@ if (basename($_SERVER['PHP_SELF'] ?? '') === 'bootstrap.php') {
 if (!defined('NON_JSON_ENDPOINT')) {
     header('Content-Type: application/json; charset=utf-8');
     header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: DENY');
+    header('Referrer-Policy: no-referrer');
+    header('Content-Security-Policy: default-src \'none\'; frame-ancestors \'none\'');
     header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
     header('Pragma: no-cache');
 }
+
+// Never leak PHP errors / stack traces into API responses
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+
+set_exception_handler(static function (Throwable $e): void {
+    error_log('[zigurat-api] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: application/json; charset=utf-8');
+    }
+    echo json_encode(['ok' => false, 'error' => 'خطای داخلی سرور. لطفاً دوباره تلاش کنید.'], JSON_UNESCAPED_UNICODE);
+    exit;
+});
 
 function loadAppConfig(): array
 {
@@ -76,85 +95,101 @@ function getDbConnection(array $cfg): PDO
         }
     }
 
-    ensureCatalogTable($pdo);
-    ensureOrdersTable($pdo);
-    ensureAnalyticsTable($pdo);
+    // NOTE: schema is created/upgraded by cpanel-db/schema.sql or api/migrate.php,
+    // never on every request (DDL on shared hosting is expensive).
     return $pdo;
 }
 
-function ensureCatalogTable(PDO $pdo): void
+/**
+ * Idempotent schema upgrade for existing installations.
+ * Safe to run repeatedly; returns a list of applied changes.
+ */
+function migrateDatabase(PDO $pdo): array
 {
+    $applied = [];
+
     $pdo->exec(
-        "CREATE TABLE IF NOT EXISTS `catalog_items` (
-            `id` VARCHAR(64) NOT NULL,
-            `site_id` VARCHAR(64) NOT NULL,
-            `slug` VARCHAR(160) NOT NULL,
-            `sku` VARCHAR(32) NOT NULL DEFAULT '',
-            `kind` VARCHAR(24) NOT NULL DEFAULT 'product',
-            `category` VARCHAR(48) NOT NULL DEFAULT 'bbq_fire',
-            `title` VARCHAR(255) NOT NULL,
-            `subtitle` VARCHAR(500) NOT NULL DEFAULT '',
-            `unit_label` VARCHAR(160) NOT NULL DEFAULT '',
-            `price_toman` BIGINT UNSIGNED NOT NULL DEFAULT 0,
-            `delivery_estimate` VARCHAR(160) NOT NULL DEFAULT '',
-            `featured` TINYINT(1) NOT NULL DEFAULT 0,
-            `in_stock` TINYINT(1) NOT NULL DEFAULT 1,
-            `is_demo` TINYINT(1) NOT NULL DEFAULT 0,
-            `images_json` LONGTEXT NOT NULL,
-            `description` TEXT NOT NULL,
-            `includes_json` LONGTEXT NOT NULL,
-            `zone_note` VARCHAR(255) NOT NULL DEFAULT '',
-            `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        "CREATE TABLE IF NOT EXISTS `login_attempts` (
+            `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            `ip` VARCHAR(64) NOT NULL,
+            `username` VARCHAR(120) NOT NULL DEFAULT '',
+            `attempted_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (`id`),
-            UNIQUE KEY `uniq_site_slug` (`site_id`, `slug`),
-            KEY `idx_site_kind_cat` (`site_id`, `kind`, `category`),
-            KEY `idx_site_featured` (`site_id`, `featured`)
+            KEY `idx_attempts_lookup` (`ip`, `username`, `attempted_at`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
     );
+
+    $columnExists = static function (string $table, string $column) use ($pdo): bool {
+        $stmt = $pdo->prepare(
+            'SELECT COUNT(*) FROM information_schema.COLUMNS
+             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?'
+        );
+        $stmt->execute([$table, $column]);
+        return (int)$stmt->fetchColumn() > 0;
+    };
+
+    $indexExists = static function (string $table, string $index) use ($pdo): bool {
+        $stmt = $pdo->prepare(
+            'SELECT COUNT(*) FROM information_schema.STATISTICS
+             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?'
+        );
+        $stmt->execute([$table, $index]);
+        return (int)$stmt->fetchColumn() > 0;
+    };
+
+    if (!$columnExists('catalog_items', 'sort_order')) {
+        $pdo->exec('ALTER TABLE `catalog_items` ADD COLUMN `sort_order` INT NOT NULL DEFAULT 0 AFTER `featured`');
+        $pdo->exec('ALTER TABLE `catalog_items` ADD KEY `idx_site_sort` (`site_id`, `sort_order`, `featured`)');
+        $applied[] = 'catalog_items.sort_order';
+    }
+
+    if (!$indexExists('orders', 'uniq_orders_site_code')) {
+        // Drop duplicates (keep the oldest) before adding the unique key.
+        $pdo->exec(
+            'DELETE o1 FROM `orders` o1
+             JOIN `orders` o2
+               ON o1.site_id = o2.site_id
+              AND o1.order_code = o2.order_code
+              AND o1.id > o2.id'
+        );
+        $pdo->exec('ALTER TABLE `orders` ADD UNIQUE KEY `uniq_orders_site_code` (`site_id`, `order_code`)');
+        $applied[] = 'orders.uniq_orders_site_code';
+    }
+
+    if (!$indexExists('orders', 'idx_orders_phone')) {
+        $pdo->exec('ALTER TABLE `orders` ADD KEY `idx_orders_phone` (`site_id`, `customer_phone`)');
+        $applied[] = 'orders.idx_orders_phone';
+    }
+
+    if (!$indexExists('orders', 'idx_orders_created')) {
+        $pdo->exec('ALTER TABLE `orders` ADD KEY `idx_orders_created` (`site_id`, `created_at`)');
+        $applied[] = 'orders.idx_orders_created';
+    }
+
+    if (!$indexExists('analytics_daily', 'idx_analytics_target')) {
+        $pdo->exec('ALTER TABLE `analytics_daily` ADD KEY `idx_analytics_target` (`site_id`, `target_id`)');
+        $applied[] = 'analytics_daily.idx_analytics_target';
+    }
+
+    return $applied;
 }
 
-function ensureOrdersTable(PDO $pdo): void
+function hasSortOrderColumn(PDO $pdo): bool
 {
-    $pdo->exec(
-        "CREATE TABLE IF NOT EXISTS `orders` (
-            `id` VARCHAR(64) NOT NULL,
-            `site_id` VARCHAR(64) NOT NULL,
-            `order_code` VARCHAR(32) NOT NULL,
-            `customer_name` VARCHAR(160) NOT NULL,
-            `customer_phone` VARCHAR(64) NOT NULL,
-            `zafaranieh_zone` VARCHAR(160) NOT NULL DEFAULT '',
-            `villa_address` TEXT NOT NULL,
-            `preferred_date_label` VARCHAR(160) NOT NULL DEFAULT '',
-            `preferred_slot` VARCHAR(160) NOT NULL DEFAULT '',
-            `payment_method` VARCHAR(32) NOT NULL DEFAULT 'pos_on_delivery',
-            `notes` TEXT NOT NULL,
-            `items_json` LONGTEXT NOT NULL,
-            `total_toman` BIGINT UNSIGNED NOT NULL DEFAULT 0,
-            `status` VARCHAR(24) NOT NULL DEFAULT 'new',
-            `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-            PRIMARY KEY (`id`),
-            KEY `idx_orders_site_status` (`site_id`, `status`, `created_at`)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
-    );
-}
-
-function ensureAnalyticsTable(PDO $pdo): void
-{
-    $pdo->exec(
-        "CREATE TABLE IF NOT EXISTS `analytics_daily` (
-            `site_id` VARCHAR(64) NOT NULL,
-            `target_id` VARCHAR(64) NOT NULL,
-            `stat_date` DATE NOT NULL,
-            `views_count` INT UNSIGNED NOT NULL DEFAULT 0,
-            `cart_adds` INT UNSIGNED NOT NULL DEFAULT 0,
-            `phone_clicks` INT UNSIGNED NOT NULL DEFAULT 0,
-            `whatsapp_clicks` INT UNSIGNED NOT NULL DEFAULT 0,
-            PRIMARY KEY (`site_id`, `target_id`, `stat_date`),
-            KEY `idx_analytics_site_date` (`site_id`, `stat_date`)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
-    );
+    static $exists = null;
+    if ($exists !== null) {
+        return $exists;
+    }
+    try {
+        $stmt = $pdo->query(
+            "SELECT COUNT(*) FROM information_schema.COLUMNS
+             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'catalog_items' AND COLUMN_NAME = 'sort_order'"
+        );
+        $exists = (int)$stmt->fetchColumn() > 0;
+    } catch (Throwable $e) {
+        $exists = false;
+    }
+    return $exists;
 }
 
 function jsonResponse(array $payload, int $status = 200): void
@@ -169,6 +204,9 @@ function readJsonBody(): array
     $raw = file_get_contents('php://input');
     if ($raw === false || trim($raw) === '') {
         return [];
+    }
+    if (strlen($raw) > 512 * 1024) {
+        jsonResponse(['ok' => false, 'error' => 'حجم درخواست بیش از حد مجاز است.'], 413);
     }
     $decoded = json_decode($raw, true);
     return is_array($decoded) ? $decoded : [];
@@ -190,7 +228,7 @@ const AUTH_COOKIE_NAME = 'zigurat_admin_session';
 function createAuthToken(string $username, string $secret, int $ttlSeconds = 604800): string
 {
     $exp = time() + $ttlSeconds;
-    $payload = base64_encode((string)json_encode(['u' => $username, 'exp' => $exp]));
+    $payload = base64_encode((string)json_encode(['u' => $username, 'exp' => $exp, 'iat' => time()]));
     $sig = hash_hmac('sha256', $payload, $secret);
     return $payload . '.' . $sig;
 }
@@ -226,7 +264,7 @@ function getAuthenticatedAdmin(array $cfg): ?string
 
     [$payload, $sig] = explode('.', $token, 2);
     $secret = (string)($cfg['app_secret'] ?? '');
-    if ($secret === '') {
+    if ($secret === '' || strpos($secret, 'CHANGE_ME') !== false) {
         return null;
     }
 
@@ -318,6 +356,7 @@ function rowToCatalogItem(array $row): array
         'priceToman' => (int)$row['price_toman'],
         'deliveryEstimate' => (string)($row['delivery_estimate'] ?? ''),
         'featured' => (bool)$row['featured'],
+        'sortOrder' => (int)($row['sort_order'] ?? 0),
         'inStock' => (bool)$row['in_stock'],
         'isDemo' => (bool)$row['is_demo'],
         'images' => is_array($images) ? array_values($images) : [],
@@ -340,10 +379,10 @@ function rowToOrderRecord(array $row): array
         'customerPhone' => (string)$row['customer_phone'],
         'zafaraniehZone' => (string)$row['zafaranieh_zone'],
         'villaAddress' => (string)$row['villa_address'],
-        'preferredDateLabel' => (string)$row['preferred_date_label'],
-        'preferredSlot' => (string)$row['preferred_slot'],
-        'paymentMethod' => (string)$row['payment_method'],
-        'notes' => (string)$row['notes'],
+        'preferredDateLabel' => (string)($row['preferred_date_label'] ?? ''),
+        'preferredSlot' => (string)($row['preferred_slot'] ?? ''),
+        'paymentMethod' => (string)($row['payment_method'] ?? 'pos_on_delivery'),
+        'notes' => (string)($row['notes'] ?? ''),
         'items' => is_array($items) ? array_values($items) : [],
         'totalToman' => (int)$row['total_toman'],
         'status' => normalizeOrderStatus((string)($row['status'] ?? 'new')),
@@ -352,9 +391,78 @@ function rowToOrderRecord(array $row): array
     ];
 }
 
-function getRequestOrigin(): string
+/**
+ * Canonical origin. Prefers the configured `site_url` so that Host header
+ * manipulation cannot poison canonical / Open Graph / sitemap URLs.
+ */
+function getRequestOrigin(?array $cfg = null): string
 {
+    $cfg = $cfg ?? loadAppConfig();
+    $configured = trim((string)($cfg['site_url'] ?? ''));
+    if ($configured !== '' && strpos($configured, 'http') === 0) {
+        return rtrim($configured, '/');
+    }
     $scheme = isHttpsRequest() ? 'https' : 'http';
     $host = trim((string)($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? 'zigurat.shop'));
+    $host = preg_replace('/[^a-zA-Z0-9.\-:]/', '', $host) ?? 'zigurat.shop';
     return $scheme . '://' . $host;
+}
+
+function clientIp(): string
+{
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+    return substr($ip, 0, 64);
+}
+
+/**
+ * Tiny file-based fixed-window limiter (works on shared hosting without APCu/Redis).
+ * Returns true when the caller is still within the allowed budget.
+ */
+function rateLimitAllow(string $key, int $maxAttempts, int $windowSeconds): bool
+{
+    $dir = rtrim(sys_get_temp_dir(), '/') . '/zigurat-rl';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0700, true);
+    }
+    $file = $dir . '/' . sha1($key) . '.json';
+    $now = time();
+
+    $data = ['start' => $now, 'count' => 0];
+    if (is_file($file)) {
+        $raw = @file_get_contents($file);
+        $decoded = $raw !== false ? json_decode($raw, true) : null;
+        if (is_array($decoded) && isset($decoded['start'], $decoded['count'])) {
+            $data = ['start' => (int)$decoded['start'], 'count' => (int)$decoded['count']];
+        }
+    }
+
+    if ($now - $data['start'] >= $windowSeconds) {
+        $data = ['start' => $now, 'count' => 0];
+    }
+
+    $data['count']++;
+    @file_put_contents($file, json_encode($data), LOCK_EX);
+
+    return $data['count'] <= $maxAttempts;
+}
+
+function rateLimitReset(string $key): void
+{
+    $dir = rtrim(sys_get_temp_dir(), '/') . '/zigurat-rl';
+    $file = $dir . '/' . sha1($key) . '.json';
+    if (is_file($file)) {
+        @unlink($file);
+    }
+}
+
+function clampText(mixed $value, int $maxLength, string $default = ''): string
+{
+    $text = trim((string)($value ?? ''));
+    if ($text === '') {
+        return $default;
+    }
+    if (function_exists('mb_substr')) {
+        return mb_substr($text, 0, $maxLength, 'UTF-8');
+    }
+    return substr($text, 0, $maxLength);
 }
