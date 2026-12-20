@@ -120,7 +120,7 @@ export function AdminPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {usingDemoFallback && serverConnected && (
+          {serverConnected && (
             <button
               type="button"
               disabled={seeding}
@@ -128,7 +128,11 @@ export function AdminPage() {
               className="min-h-10 px-4 inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-ivory-light text-xs font-bold rounded-sm cursor-pointer disabled:opacity-60"
             >
               <Sparkles className="size-4" aria-hidden="true" />
-              {seeding ? 'در حال ثبت...' : 'ثبت اقلام سوپرمارکت و خدمات اولیه در دیتابیس'}
+              {seeding
+                ? 'در حال ثبت...'
+                : usingDemoFallback
+                  ? 'ثبت اقلام سوپرمارکت و خدمات اولیه در دیتابیس'
+                  : 'افزودن اقلام اولیه جاافتاده (بدون حذف کالاهای فعلی)'}
             </button>
           )}
           {!isLocalNoBackend && (
@@ -143,6 +147,16 @@ export function AdminPage() {
           )}
         </div>
       </header>
+
+      {usingDemoFallback && serverConnected && (
+        <div
+          role="alert"
+          className="p-3.5 bg-gold/10 border border-gold/40 rounded-sm text-xs sm:text-sm text-forest font-medium"
+        >
+          دیتابیس MySQL شما فعلاً خالی است و اقلام فعلی صرفاً پیش‌نمایش اولیه هستند. قبل از افزودن کالای جدید، حتماً روی دکمه{' '}
+          <strong>«ثبت اقلام سوپرمارکت و خدمات اولیه در دیتابیس»</strong> کلیک کنید تا هر ۴۶ کالا و سرویس در دیتابیس ذخیره شوند.
+        </div>
+      )}
 
       {notice && (
         <div

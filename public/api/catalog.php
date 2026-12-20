@@ -52,16 +52,8 @@ if ($method === 'POST') {
             jsonResponse(['ok' => false, 'error' => 'داده نمونه نامعتبر است.'], 400);
         }
 
-        $countStmt = $pdo->prepare('SELECT COUNT(*) FROM catalog_items WHERE site_id = ?');
-        $countStmt->execute([$siteId]);
-        if ((int)$countStmt->fetchColumn() > 0) {
-            jsonResponse([
-                'ok' => true,
-                'inserted' => 0,
-                'message' => 'کاتالوگ این سایت از قبل دارای آیتم است.',
-            ]);
-        }
-
+        // Safely insert only missing initial items without overwriting or deleting existing products
+        $checkStmt = $pdo->prepare('SELECT 1 FROM catalog_items WHERE site_id = ? AND (id = ? OR slug = ?) LIMIT 1');
         $insert = $pdo->prepare(
             'INSERT INTO catalog_items
              (id, site_id, slug, sku, kind, category, title, subtitle, unit_label, price_toman, delivery_estimate, featured, in_stock, is_demo, images_json, description, includes_json, zone_note)
@@ -74,7 +66,12 @@ if ($method === 'POST') {
                 continue;
             }
             $id = !empty($item['id']) ? (string)$item['id'] : ('zg-' . bin2hex(random_bytes(5)));
-            $slug = buildUniqueSlug($pdo, $siteId, (string)($item['slug'] ?? $item['title']));
+            $rawSlug = (string)($item['slug'] ?? $item['title']);
+            $checkStmt->execute([$siteId, $id, $rawSlug]);
+            if ($checkStmt->fetchColumn()) {
+                continue;
+            }
+            $slug = buildUniqueSlug($pdo, $siteId, $rawSlug);
             $insert->execute([
                 $id,
                 $siteId,
