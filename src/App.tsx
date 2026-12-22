@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { CartDrawer } from './components/CartDrawer'
 import { ConciergeModal } from './components/ConciergeModal'
 import { FloatingSocialDock } from './components/FloatingSocialDock'
@@ -84,7 +84,7 @@ export function App() {
                 />
                 <Route
                   path="/bbq-villa"
-                  element={<CatalogPage departmentId="bbq-villa" />}
+                  element={<Navigate to="/services" replace />}
                 />
                 <Route
                   path="/services"

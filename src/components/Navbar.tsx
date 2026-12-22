@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   ChevronDown,
   Coffee,
-  Flame,
   LayoutGrid,
   Menu,
   PhoneCall,
@@ -36,8 +35,6 @@ function DepartmentIcon({
       return <Tv className={className} aria-hidden="true" />
     case 'cafe-restaurant':
       return <Coffee className={className} aria-hidden="true" />
-    case 'bbq-villa':
-      return <Flame className={className} aria-hidden="true" />
     case 'services':
       return <Wrench className={className} aria-hidden="true" />
   }
@@ -163,7 +160,7 @@ export function Navbar() {
           </NavLink>
 
           <NavLink to="/services" className={navLinkClass}>
-            خدمات ویلا
+            خدمات باغ‌ویلا
           </NavLink>
 
           <a
@@ -255,11 +252,11 @@ export function Navbar() {
                 )
               })}
 
-              {/* Featured All-Catalog Card inside the 3x2 Mega-Menu Grid */}
+              {/* Featured All-Catalog Card spanning cleanly alongside the 4 departments */}
               <Link
                 to="/catalog"
                 onClick={() => setMegaMenuOpen(false)}
-                className="group p-4 rounded-lg bg-forest text-ivory-light hover:bg-forest-dark transition-all flex flex-col justify-between gap-3"
+                className="group lg:col-span-2 p-4 rounded-lg bg-forest text-ivory-light hover:bg-forest-dark transition-colors flex flex-col justify-between gap-3"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-extrabold">همه کالاها و خدمات</span>

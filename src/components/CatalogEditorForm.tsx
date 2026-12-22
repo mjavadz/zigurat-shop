@@ -1,5 +1,5 @@
 import { ChangeEvent, FormEvent, useState } from 'react'
-import { ImagePlus, Save, Trash2, X } from 'lucide-react'
+import { ImagePlus, Loader2, Save, Trash2, X } from 'lucide-react'
 import { uploadImageApi } from '../services/api'
 import {
   CATEGORY_LABELS,
@@ -338,17 +338,38 @@ export function CatalogEditorForm({
       <div className="space-y-3 p-4 bg-ivory border border-forest/12 rounded-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-bold text-forest">تصاویر محصول یا سرویس</span>
-          <label className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold bg-forest text-ivory-light rounded-md cursor-pointer hover:bg-forest-dark focus-within:ring-2 focus-within:ring-gold focus-within:ring-offset-2 whitespace-nowrap shrink-0">
-            <ImagePlus className="size-4 shrink-0" aria-hidden="true" />
-            <span>{uploading ? 'در حال آپلود...' : 'آپلود تصویر'}</span>
+          <label
+            aria-busy={uploading}
+            className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold bg-forest text-ivory-light rounded-md focus-within:ring-2 focus-within:ring-gold focus-within:ring-offset-2 whitespace-nowrap shrink-0 transition-opacity ${
+              uploading ? 'opacity-75 cursor-wait' : 'cursor-pointer hover:bg-forest-dark'
+            }`}
+          >
+            {uploading ? (
+              <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden="true" />
+            ) : (
+              <ImagePlus className="size-4 shrink-0" aria-hidden="true" />
+            )}
+            <span>{uploading ? 'در حال آپلود تصویر...' : 'آپلود تصویر'}</span>
             <input
               type="file"
               accept="image/*"
+              disabled={uploading}
               onChange={handleFileChange}
               className="sr-only"
             />
           </label>
         </div>
+
+        {uploading && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex items-center gap-2 px-3 py-2 bg-gold/10 border border-gold/30 rounded-md text-xs font-semibold text-forest"
+          >
+            <Loader2 className="size-4 text-gold-dark animate-spin shrink-0" aria-hidden="true" />
+            <span>در حال فشرده‌سازی و آپلود تصویر روی سرور... لطفاً چند لحظه صبر کنید.</span>
+          </div>
+        )}
 
         <div className="flex gap-2">
           <input
@@ -369,6 +390,15 @@ export function CatalogEditorForm({
         </div>
 
         <div className="flex flex-wrap gap-3">
+          {uploading && (
+            <div
+              aria-hidden="true"
+              className="w-24 h-20 rounded-md border border-dashed border-gold/60 bg-ivory-light flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-gold-dark animate-pulse"
+            >
+              <Loader2 className="size-4 animate-spin" />
+              <span>آپلود...</span>
+            </div>
+          )}
           {images.map((url, idx) => (
             <div
               key={url + idx}

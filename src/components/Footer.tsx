@@ -50,7 +50,7 @@ export function Footer({ onOpenConcierge }: FooterProps) {
             </li>
             <li>
               <Link to="/home-appliances" className="hover:text-ivory transition-colors">
-                لوازم خانگی
+                لوازم خانگی و فرنیش
               </Link>
             </li>
             <li>
@@ -59,13 +59,8 @@ export function Footer({ onOpenConcierge }: FooterProps) {
               </Link>
             </li>
             <li>
-              <Link to="/bbq-villa" className="hover:text-ivory transition-colors">
-                باربیکیو و ویلا
-              </Link>
-            </li>
-            <li>
               <Link to="/services" className="hover:text-ivory transition-colors">
-                خدمات در محل ویلا
+                خدمات باغ‌ویلا
               </Link>
             </li>
             <li>

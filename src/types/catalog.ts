@@ -19,7 +19,6 @@ export type DepartmentId =
   | 'supermarket'
   | 'home-appliances'
   | 'cafe-restaurant'
-  | 'bbq-villa'
   | 'services'
 
 export interface DepartmentDef {
@@ -63,7 +62,7 @@ export const CATEGORY_LABELS: Record<ItemCategory, string> = {
   supermarket_protein: 'پروتئین و گوشت تازه',
   supermarket_beverages: 'نوشیدنی و تنقلات',
   supermarket_hygiene: 'شوینده و بهداشتی',
-  home_appliances: 'لوازم خانگی و برقی',
+  home_appliances: 'لوازم خانگی و فرنیش',
   cafe_restaurant: 'کافه، رستوران و غذای آماده',
   bbq_fire: 'باربیکیو، ذغال و هیزم',
   pool_spa: 'استخر و اسپا',
@@ -96,11 +95,11 @@ export const DEPARTMENTS: DepartmentDef[] = [
   {
     id: 'home-appliances',
     path: '/home-appliances',
-    label: 'لوازم خانگی',
-    shortLabel: 'لوازم خانگی',
-    kicker: 'تجهیزات برقی، آشپزخانه و رفاهی ویلا',
+    label: 'لوازم خانگی و فرنیش',
+    shortLabel: 'لوازم خانگی و فرنیش',
+    kicker: 'تجهیزات برقی، آشپزخانه، مبلمان و فرنیش ویلا',
     description:
-      'انتخابی کاربردی از لوازم خانگی و برقی ضروری برای باغ‌ویلا شامل چای‌ساز، اسپرسوساز، گریل رومیزی، سیستم سرمایش و تجهیزات آشپزخانه با ضمانت اصالت.',
+      'انتخابی کاربردی از لوازم خانگی، تجهیزات برقی و ملزومات فرنیش باغ‌ویلا شامل چای‌ساز، اسپرسوساز، گریل رومیزی، سیستم سرمایش و دکوراسیون با ضمانت اصالت.',
     categories: ['home_appliances'],
     kind: 'product',
   },
@@ -115,26 +114,14 @@ export const DEPARTMENTS: DepartmentDef[] = [
     categories: ['cafe_restaurant', 'hospitality'],
   },
   {
-    id: 'bbq-villa',
-    path: '/bbq-villa',
-    label: 'باربیکیو و ویلا',
-    shortLabel: 'باربیکیو و ویلا',
-    kicker: 'هیزم، ذغال، آتش‌دان و ملزومات فضای باز',
-    description:
-      'هر آنچه برای یک شب‌نشینی گرم، آلاچیق و باربیکیو کنار استخر در باغ‌ویلا نیاز دارید؛ ارسال مستقیم و بدون دغدغه تا درب ویلا.',
-    categories: ['bbq_fire', 'maintenance_leisure'],
-    kind: 'product',
-  },
-  {
     id: 'services',
     path: '/services',
-    label: 'خدمات ویلا',
-    shortLabel: 'خدمات ویلا',
-    kicker: 'تیم اجرایی و فنی مستقر در منطقه',
+    label: 'خدمات باغ‌ویلا',
+    shortLabel: 'خدمات باغ‌ویلا',
+    kicker: 'باربیکیو، هیزم، استخر، باغبانی، نظافت و تاسیسات',
     description:
-      'رزرو آنلاین خدمات استخر، نظافت تخصصی پیش از ورود، باغبانی، تاسیسات اضطراری و اعزام آشپز باربیکیو با تعرفه شفاف.',
-    categories: ['pool_spa', 'garden_care', 'housekeeping', 'maintenance_leisure', 'hospitality'],
-    kind: 'service',
+      'تمام اقلام و خدمات مورد نیاز باغ‌ویلا در یک بخش: هیزم خشک و ذغال، آتش‌دان و شب‌نشینی تراس، سرویس استخر، نظافت تخصصی، باغبانی، تاسیسات و اعزام آشپز.',
+    categories: ['bbq_fire', 'pool_spa', 'garden_care', 'housekeeping', 'maintenance_leisure', 'hospitality'],
   },
 ]
 

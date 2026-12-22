@@ -96,8 +96,6 @@ function DepartmentCardIcon({ id }: { id: DepartmentId }) {
       return <Tv className="size-6" aria-hidden="true" />
     case 'cafe-restaurant':
       return <Coffee className="size-6" aria-hidden="true" />
-    case 'bbq-villa':
-      return <Flame className="size-6" aria-hidden="true" />
     case 'services':
       return <Wrench className="size-6" aria-hidden="true" />
   }
@@ -307,7 +305,7 @@ export function HomePage({ onOpenConcierge }: HomePageProps) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {DEPARTMENTS.map((dept) => {
               const count = items.filter((item) => {
                 if (!dept.categories.includes(item.category)) return false
