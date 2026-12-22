@@ -338,14 +338,14 @@ export function CatalogEditorForm({
       <div className="space-y-3 p-4 bg-ivory border border-forest/12 rounded-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-bold text-forest">تصاویر محصول یا سرویس</span>
-          <label className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold bg-forest text-ivory-light rounded-sm cursor-pointer hover:bg-forest-dark">
-            <ImagePlus className="size-4" aria-hidden="true" />
+          <label className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold bg-forest text-ivory-light rounded-md cursor-pointer hover:bg-forest-dark focus-within:ring-2 focus-within:ring-gold focus-within:ring-offset-2 whitespace-nowrap shrink-0">
+            <ImagePlus className="size-4 shrink-0" aria-hidden="true" />
             <span>{uploading ? 'در حال آپلود...' : 'آپلود تصویر'}</span>
             <input
               type="file"
               accept="image/*"
               onChange={handleFileChange}
-              className="visually-hidden"
+              className="sr-only"
             />
           </label>
         </div>
@@ -357,12 +357,12 @@ export function CatalogEditorForm({
             value={imageUrlInput}
             onChange={(e) => setImageUrlInput(e.target.value)}
             placeholder="https://... یا /images/..."
-            className="flex-1 min-h-10 px-3 bg-ivory-light border border-forest/20 rounded-sm text-xs text-left"
+            className="flex-1 min-h-10 px-3 bg-ivory-light border border-forest/20 rounded-md text-xs text-left"
           />
           <button
             type="button"
             onClick={handleAddImageUrl}
-            className="px-4 min-h-10 border border-forest/25 text-forest text-xs font-semibold rounded-sm cursor-pointer"
+            className="px-4 min-h-10 border border-forest/25 text-forest text-xs font-semibold rounded-md cursor-pointer whitespace-nowrap shrink-0"
           >
             افزودن آدرس
           </button>
