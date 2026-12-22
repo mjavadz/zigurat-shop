@@ -78,15 +78,15 @@ export function CatalogCard({ item }: CatalogCardProps) {
 
         <div className="pt-3 border-t border-forest/10 space-y-3">
           <div className="flex items-baseline justify-between gap-2">
-            <div>
-              <div className="text-base sm:text-lg font-extrabold text-forest tabular-nums">
+            <div className="min-w-0">
+              <div className="text-sm sm:text-[15px] font-extrabold text-forest tabular-nums whitespace-nowrap">
                 {formatToman(item.priceToman)}
               </div>
-              <div className="text-[11px] text-charcoal-muted">{item.unitLabel}</div>
+              <div className="text-[11px] text-charcoal-muted truncate">{item.unitLabel}</div>
             </div>
             <Link
               to={`/items/${item.slug}`}
-              className="text-xs font-bold text-forest/80 hover:text-gold-dark transition-colors shrink-0"
+              className="text-xs font-bold text-forest/80 hover:text-gold-dark transition-colors shrink-0 whitespace-nowrap"
             >
               جزئیات ←
             </Link>

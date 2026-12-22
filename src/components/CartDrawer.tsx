@@ -241,7 +241,7 @@ export function CartDrawer() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-charcoal-muted">جمع کل:</span>
-                  <span className="font-bold text-forest">{formatToman(confirmedOrder.totalToman)}</span>
+                  <span className="font-bold text-forest tabular-nums whitespace-nowrap shrink-0">{formatToman(confirmedOrder.totalToman)}</span>
                 </div>
               </div>
 
@@ -310,7 +310,7 @@ export function CartDrawer() {
                       </div>
 
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-gold-dark">
+                        <span className="text-xs font-bold text-gold-dark tabular-nums whitespace-nowrap shrink-0">
                           {formatToman(item.priceToman * quantity)}
                         </span>
                         <div className="inline-flex items-center border border-forest/20 rounded-sm bg-ivory-light">
@@ -340,9 +340,9 @@ export function CartDrawer() {
                 ))}
               </ul>
 
-              <div className="p-3.5 bg-forest text-ivory-light rounded-sm flex items-center justify-between">
-                <span className="text-xs sm:text-sm font-medium">جمع قابل پرداخت در محل:</span>
-                <span className="text-base font-extrabold">
+              <div className="p-3.5 bg-forest text-ivory-light rounded-sm flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-medium whitespace-nowrap">جمع قابل پرداخت در محل:</span>
+                <span className="text-sm sm:text-base font-extrabold tabular-nums whitespace-nowrap shrink-0">
                   {formatToman(totalToman)}
                 </span>
               </div>

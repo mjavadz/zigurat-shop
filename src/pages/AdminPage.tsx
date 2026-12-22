@@ -289,7 +289,7 @@ export function AdminPage() {
                     <h2 className="text-sm font-bold text-forest line-clamp-2">
                       {item.title}
                     </h2>
-                    <div className="text-xs font-extrabold text-gold-dark">
+                    <div className="text-xs font-extrabold text-gold-dark tabular-nums whitespace-nowrap">
                       {formatToman(item.priceToman)}
                     </div>
                   </div>

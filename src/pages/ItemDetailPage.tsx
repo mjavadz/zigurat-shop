@@ -157,7 +157,7 @@ export function ItemDetailPage() {
 
           <div className="p-4 bg-ivory border border-forest/12 rounded-sm flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="text-2xl font-extrabold text-forest">
+              <div className="text-xl sm:text-2xl font-extrabold text-forest tabular-nums whitespace-nowrap">
                 {formatToman(item.priceToman)}
               </div>
               <div className="text-xs text-charcoal-muted mt-0.5">
