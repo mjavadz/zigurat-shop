@@ -1,6 +1,6 @@
 export async function compressImageFile(
   file: File,
-  maxWidth = 1400,
+  maxWidth = 1280,
   quality = 0.84,
 ): Promise<File> {
   if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') {
@@ -25,7 +25,14 @@ export async function compressImageFile(
         resolve(file)
         return
       }
+      // Fill white background for transparent PNGs converted to JPEG
+      ctx.fillStyle = '#FFFFFF'
+      ctx.fillRect(0, 0, targetWidth, targetHeight)
       ctx.drawImage(img, 0, 0, targetWidth, targetHeight)
+
+      // Use JPEG for maximum compatibility with all PHP/GD versions on shared cPanel hosts
+      const targetMime = file.type === 'image/png' ? 'image/png' : 'image/jpeg'
+      const targetExt = targetMime === 'image/png' ? 'png' : 'jpg'
 
       canvas.toBlob(
         (blob) => {
@@ -34,9 +41,9 @@ export async function compressImageFile(
             return
           }
           const baseName = file.name.replace(/\.[^.]+$/, '') || 'upload'
-          resolve(new File([blob], `${baseName}.webp`, { type: 'image/webp' }))
+          resolve(new File([blob], `${baseName}.${targetExt}`, { type: targetMime }))
         },
-        'image/webp',
+        targetMime,
         quality,
       )
     }

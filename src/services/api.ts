@@ -233,9 +233,15 @@ export async function uploadImageApi(
   })
   const data = await parseJsonSafe(res)
   if (!res.ok || !data?.ok || !data.url) {
+    const fallbackError =
+      res.status === 413
+        ? 'حجم تصویر بیشتر از سقف مجاز سرور است.'
+        : res.status === 401
+          ? 'نشست مدیریت منقضی شده؛ دوباره وارد پنل /admin شوید.'
+          : `آپلود تصویر ناموفق بود (کد ${res.status}).`
     return {
       ok: false,
-      error: data?.error ? String(data.error) : 'آپلود تصویر ناموفق بود.',
+      error: data?.error ? String(data.error) : fallbackError,
     }
   }
   return { ok: true, url: String(data.url) }
